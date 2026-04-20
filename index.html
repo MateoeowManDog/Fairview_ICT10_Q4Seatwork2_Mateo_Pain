@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grade 10 Classmates System</title>
+</head>
+<body>
+<style>
+    body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: rgb(4, 247, 255);
+        text-align: center;
+    }
+
+    .nav {
+        background: white;
+        padding: 15px;
+    }
+    .nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .hidden { display: none; }
+
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        margin: 10px 0;
+        background: #14de83;
+        color: white;
+        font-weight: bold;
+    }
+
+    ol {
+        text-align: left;
+        margin-top: 15px;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-weight: bold;
+        white-space: pre-line;
+    }
+</style>
+<h2>Grade 10 Classmates System</h2>
+
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="sec" placeholder="Section">
+<input type="text" id="favsub" placeholder="Favorite Subject">
+
+<button onclick="addClassmate()">Add Classmate</button>
+<button onclick="showList()">Show List</button>
+
+<div id="output"></div>
+
+<script>
+let classmates = [];
+
+function addClassmate() {
+  let name = document.getElementById("name").value;
+  let section = document.getElementById("sec").value;
+  let favsub = document.getElementById("favsub").value;
+
+  classmates.push({ name, section, favsub });
+
+  document.getElementById("name").value = "";
+  document.getElementById("sec").value = "";
+  document.getElementById("favsub").value = "";
+}
+  let favsub = document.getElementById("favsub").value;
+
+  classmates.push({ name, section, favsub });
+
+  document.getElementById("name").value = "";
+  document.getElementById("sec").value = "";
+  document.getElementById("favsub").value = "";
+
+function showList() {
+  var text = "";
+  var i;
+  for (i = 0; i < classmates.length; i++) {
+    text = text + "Hi! I am " + classmates[i].name +
+           " from " + classmates[i].section +
+           ". My favorite subject is " + classmates[i].favsub +
+           ".<br>";
+  }
+
+  document.getElementById("output").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
